@@ -16,13 +16,17 @@ export class PasswordService {
     includeLower: boolean;
     includeNumbers: boolean;
     includeSymbols: boolean;
+    minNumbers: number;
+    minSpecialChars: number;
   }): Observable<string> {
     const params = new HttpParams()
       .set('length', options.length.toString())
       .set('includeUpper', options.includeUpper.toString())
       .set('includeLower', options.includeLower.toString())
       .set('includeNumbers', options.includeNumbers.toString())
-      .set('includeSymbols', options.includeSymbols.toString());
+      .set('includeSymbols', options.includeSymbols.toString())
+      .set('minNumbers', options.minNumbers.toString())
+      .set('minSpecialChars', options.minSpecialChars.toString());
 
     return this.http.get(this.apiUrl, {
       params,

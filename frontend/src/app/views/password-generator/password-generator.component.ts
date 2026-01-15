@@ -12,11 +12,13 @@ import { PasswordService } from '../../services/password.service';
 export class PasswordGeneratorComponent {
   protected readonly title = signal('Password Generator');
 
-  length = signal(15);
+  length = signal(10);
   includeUpper = signal(true);
   includeLower = signal(true);
   includeNumbers = signal(true);
   includeSymbols = signal(true);
+  minNumbers = signal(1);
+  minSpecialChars = signal(1);
   generatedPassword = signal('');
   copySuccess = signal(false);
 
@@ -28,7 +30,9 @@ export class PasswordGeneratorComponent {
       includeUpper: this.includeUpper(),
       includeLower: this.includeLower(),
       includeNumbers: this.includeNumbers(),
-      includeSymbols: this.includeSymbols()
+      includeSymbols: this.includeSymbols(),
+      minNumbers: this.minNumbers(),
+      minSpecialChars: this.minSpecialChars()
     }).subscribe({
       next: (password) => this.generatedPassword.set(password),
       error: (err) => this.generatedPassword.set('Error generating password: ' + err.message)
