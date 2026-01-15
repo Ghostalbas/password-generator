@@ -1,0 +1,4 @@
+A simple password generator that uses a simple C# .net core API and an angular front end to display a randomly generated password. 
+This could have all either been done in .net core or angular but I liked the idea of doing it via an API in C# as it is a little different.
+
+In future I want to build my own password manager with a password generator using an API and I will borrow from this. 
